@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar a carta de aniversário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #14112a;
+      --card: #1e1938;
+      --line: rgba(226, 191, 122, .22);
+      --gold: #e2bf7a;
+      --text: #f3ead9;
+      --muted: rgba(243, 234, 217, .62);
+      --danger: #e8788c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, #2d2150, var(--bg) 70%) fixed;
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 140px; }
+
+    h1 {
+      margin: 0 0 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 2.3rem;
+      color: var(--gold);
+    }
+    .lead { margin: 0 0 28px; color: var(--muted); }
+
+    section {
+      margin-bottom: 20px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    section h2 {
+      margin: 0 0 16px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    label { display: block; margin-bottom: 14px; }
+    label:last-child { margin-bottom: 0; }
+    label > span { display: block; margin-bottom: 6px; font-weight: 500; }
+    small { display: block; margin-top: 5px; color: var(--muted); font-size: .82rem; }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .25);
+      color: var(--text);
+      font: inherit;
+    }
+    textarea { resize: vertical; min-height: 70px; }
+    #mensagem { min-height: 240px; }
+    input:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+
+    button, .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .05);
+      color: var(--text);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover, .btn:hover { background: rgba(226, 191, 122, .12); }
+    .primary { background: var(--gold); border-color: var(--gold); color: #24190a; font-weight: 600; }
+    .primary:hover { background: #ecd09a; }
+
+    /* Fotos */
+    .photos-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .count { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+    .ph-card {
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, .2);
+    }
+    .ph-card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #2a2445; }
+    .ph-card .body { padding: 8px; }
+    .ph-card input { padding: 7px 9px; font-size: .9rem; }
+    .ph-card .tools { display: flex; justify-content: space-between; margin-top: 8px; }
+    .ph-card .tools button { padding: 5px 10px; font-size: .85rem; }
+    .ph-card .tools .del { color: var(--danger); }
+    .empty {
+      padding: 26px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      text-align: center;
+      color: var(--muted);
+    }
+    #fileInput { display: none; }
+
+    /* Barra fixa */
+    .bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: rgba(20, 17, 42, .92);
+      backdrop-filter: blur(8px);
+    }
+    .bar .in { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status { margin-right: auto; color: var(--muted); font-size: .9rem; }
+
+    .help {
+      margin-top: 8px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      background: rgba(226, 191, 122, .07);
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .help b { color: var(--text); }
+    .help ol { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Editar a carta</h1>
+    <p class="lead">Escreva a mensagem, escolha quantas fotos quiser e veja a prévia antes de salvar.</p>
+
+    <section>
+      <h2>Envelope</h2>
+      <label>
+        <span>Frase acima do envelope</span>
+        <input type="text" id="chamada">
+      </label>
+      <label>
+        <span>Nome do aniversariante</span>
+        <input type="text" id="nome">
+        <small>Aparece no envelope ("Para: …") e na carta, abaixo do título.</small>
+      </label>
+    </section>
+
+    <section>
+      <h2>Carta</h2>
+      <div class="row">
+        <label>
+          <span>Linha pequena no topo</span>
+          <input type="text" id="topo">
+        </label>
+        <label>
+          <span>Título</span>
+          <input type="text" id="titulo">
+        </label>
+      </div>
+      <label>
+        <span>Mensagem</span>
+        <textarea id="mensagem"></textarea>
+        <small>Deixe uma linha em branco entre um parágrafo e outro.</small>
+      </label>
+      <label>
+        <span>Assinatura</span>
+        <textarea id="assinatura" rows="2"></textarea>
+        <small>Pode usar duas linhas, por exemplo "Um grande abraço," e o seu nome embaixo.</small>
+      </label>
+    </section>
+
+    <section>
+      <div class="photos-head">
+        <h2 style="margin:0">Fotos <span class="count" id="count"></span></h2>
+        <button type="button" id="addPhotos">＋ Adicionar fotos</button>
+        <input type="file" id="fileInput" accept="image/*" multiple>
+      </div>
+      <div class="grid" id="grid"></div>
+      <small>Coloque quantas quiser (ou nenhuma). Use as setas para mudar a ordem.</small>
+    </section>
+
+    <section>
+      <h2>Música (opcional)</h2>
+      <label>
+        <span>Nome do arquivo de música</span>
+        <input type="text" id="musica" placeholder="ex: musica.mp3">
+        <small>Coloque o arquivo de música dentro da pasta do site e escreva o nome dele aqui. Deixe vazio para não ter música.</small>
+      </label>
+    </section>
+
+    <div class="help">
+      <b>Como salvar</b>
+      <ol>
+        <li>Clique em <b>Salvar</b>.</li>
+        <li>Salve com o nome <b>dados.js</b> dentro da pasta do site e confirme para substituir o arquivo antigo.</li>
+        <li>Pronto: o <b>index.html</b> já abre com a carta nova. Para mudar de novo, é só voltar nesta página.</li>
+      </ol>
+      Se o navegador baixar o arquivo em vez de perguntar onde salvar, mova o <b>dados.js</b> da pasta Downloads para a pasta do site.
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="in">
+      <span class="status" id="status"></span>
+      <button type="button" id="previewBtn">👁 Ver prévia</button>
+      <button type="button" class="primary" id="saveBtn">💾 Salvar</button>
+    </div>
+  </div>
+
+  <script src="dados.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const DRAFT_KEY = 'aniversario-rascunho';
+    const PREVIEW_KEY = 'aniversario-previa';
+    const fields = ['chamada', 'nome', 'topo', 'titulo', 'mensagem', 'assinatura', 'musica'];
+
+    let fotos = [];
+    let dirty = false;
+
+    /* ---------- Carregar ---------- */
+    function fill(d) {
+      $('chamada').value = d.chamada || '';
+      $('nome').value = d.nome || '';
+      $('topo').value = d.topo || '';
+      $('titulo').value = d.titulo || '';
+      $('mensagem').value = (d.mensagem || []).join('\n\n');
+      $('assinatura').value = d.assinatura || '';
+      $('musica').value = d.musica || '';
+      fotos = (d.fotos || []).map((f) => ({ src: f.src, legenda: f.legenda || '' }));
+      renderPhotos();
+    }
+
+    function collect() {
+      return {
+        chamada: $('chamada').value.trim(),
+        nome: $('nome').value.trim(),
+        topo: $('topo').value.trim(),
+        titulo: $('titulo').value.trim() || 'Feliz Aniversário',
+        mensagem: $('mensagem').value
+          .split(/\n\s*\n/)
+          .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())
+          .filter(Boolean),
+        assinatura: $('assinatura').value.trim(),
+        fotos: fotos.map((f) => ({ src: f.src, legenda: f.legenda.trim() })),
+        musica: $('musica').value.trim()
+      };
+    }
+
+    /* ---------- Fotos ---------- */
+    function renderPhotos() {
+      const grid = $('grid');
+      grid.innerHTML = '';
+      $('count').textContent = fotos.length ? '· ' + fotos.length : '';
+
+      if (!fotos.length) {
+        grid.innerHTML = '<div class="empty">Nenhuma foto ainda. Clique em "Adicionar fotos".</div>';
+        return;
+      }
+
+      fotos.forEach((f, i) => {
+        const card = document.createElement('div');
+        card.className = 'ph-card';
+        card.innerHTML = `
+          <img alt="">
+          <div class="body">
+            <input type="text" placeholder="Legenda (opcional)">
+            <div class="tools">
+              <span>
+                <button type="button" data-act="left" title="Mover para trás" ${i === 0 ? 'disabled' : ''}>←</button>
+                <button type="button" data-act="right" title="Mover para frente" ${i === fotos.length - 1 ? 'disabled' : ''}>→</button>
+              </span>
+              <button type="button" class="del" data-act="del">Remover</button>
+            </div>
+          </div>`;
+        card.querySelector('img').src = f.src;
+        const input = card.querySelector('input');
+        input.value = f.legenda;
+        input.addEventListener('input', () => { f.legenda = input.value; changed(); });
+
+        card.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+          const act = b.dataset.act;
+          if (act === 'del') fotos.splice(i, 1);
+          if (act === 'left') [fotos[i - 1], fotos[i]] = [fotos[i], fotos[i - 1]];
+          if (act === 'right') [fotos[i + 1], fotos[i]] = [fotos[i], fotos[i + 1]];
+          renderPhotos();
+          changed();
+        }));
+        grid.appendChild(card);
+      });
+    }
+
+    // Reduz a foto e guarda dentro do arquivo (assim não precisa de pasta de fotos)
+    function shrink(file, max = 1400) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const k = Math.min(1, max / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * k);
+          c.height = Math.round(img.height * k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          resolve(c.toDataURL('image/jpeg', 0.84));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(file.name); };
+        img.src = url;
+      });
+    }
+
+    $('addPhotos').addEventListener('click', () => $('fileInput').click());
+    $('fileInput').addEventListener('change', async (e) => {
+      const files = [...e.target.files];
+      e.target.value = '';
+      if (!files.length) return;
+      setStatus('Preparando ' + files.length + (files.length > 1 ? ' fotos…' : ' foto…'));
+      const falhas = [];
+      for (const file of files) {
+        try {
+          fotos.push({ src: await shrink(file), legenda: '' });
+        } catch (nome) {
+          falhas.push(nome);
+        }
+      }
+      renderPhotos();
+      changed();
+      if (falhas.length) {
+        alert('Não consegui abrir: ' + falhas.join(', ') +
+          '\n\nSe for foto de iPhone (.HEIC), converta para JPG antes.');
+      }
+    });
+
+    /* ---------- Rascunho automático ---------- */
+    function setStatus(t) { $('status').textContent = t; }
+
+    function changed() {
+      dirty = true;
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(collect()));
+        setStatus('Alterações não salvas (rascunho guardado neste navegador)');
+      } catch (e) {
+        setStatus('Alterações não salvas');
+      }
+    }
+    fields.forEach((id) => $(id).addEventListener('input', changed));
+
+    addEventListener('beforeunload', (e) => {
+      if (dirty) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    /* ---------- Prévia ---------- */
+    $('previewBtn').addEventListener('click', () => {
+      try {
+        localStorage.setItem(PREVIEW_KEY, JSON.stringify(collect()));
+      } catch (e) {
+        alert('As fotos são grandes demais para a prévia. Salve e abra o index.html para ver.');
+        return;
+      }
+      window.open('index.html?previa=1', '_blank');
+    });
+
+    /* ---------- Salvar ---------- */
+    function fileText(d) {
+      return '// Conteúdo da carta. Para mudar, abra o arquivo editar.html no navegador.\n' +
+        'window.DADOS = ' + JSON.stringify(d, null, 2) + ';\n';
+    }
+
+    $('saveBtn').addEventListener('click', async () => {
+      const text = fileText(collect());
+      try {
+        if (window.showSaveFilePicker) {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: 'dados.js',
+            types: [{ description: 'Arquivo da carta', accept: { 'text/javascript': ['.js'] } }]
+          });
+          const w = await handle.createWritable();
+          await w.write(text);
+          await w.close();
+          if (handle.name !== 'dados.js') {
+            alert('Atenção: o arquivo foi salvo como "' + handle.name + '". Ele precisa se chamar dados.js para o site usar.');
+          }
+        } else {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([text], { type: 'text/javascript' }));
+          a.download = 'dados.js';
+          a.click();
+          URL.revokeObjectURL(a.href);
+        }
+        dirty = false;
+        localStorage.removeItem(DRAFT_KEY);
+        setStatus('Salvo ✓');
+      } catch (e) {
+        if (e.name !== 'AbortError') alert('Não foi possível salvar: ' + e.message);
+      }
+    });
+
+    /* ---------- Início ---------- */
+    let start = window.DADOS || {};
+    try {
+      const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+      if (draft) {
+        start = draft;
+        dirty = true;
+        setStatus('Continuando o rascunho que você não salvou');
+      }
+    } catch (e) { /* sem rascunho */ }
+    fill(start);
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Configurações locais do Claude (servidor de prévia)
+.claude/
+
+# Fotos originais (o site usa as cópias que já estão dentro do dados.js)
+fotos/
+
+# Pasta criada pela Vercel CLI (contém dados da sua conta/projeto)
+.vercel/
+
+# Dependências e logs, caso algum dia sejam usados
+node_modules/
+*.log
+
+# Arquivos do sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/

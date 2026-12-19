@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Aniversário 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div class="balloons" id="balloons" aria-hidden="true"></div>
+  <canvas id="confetti"></canvas>
+
+  <!-- ===== Tela 1: a carta fechada ===== -->
+  <main id="intro" class="intro">
+    <p class="hint-top" id="chamada"></p>
+
+    <div class="scene" id="scene">
+      <div class="envelope-enter">
+        <div class="envelope-float">
+          <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+
+            <div class="env-letter">
+              <span class="mini-title">Feliz Aniversário</span>
+              <i></i><i></i><i></i><i></i>
+            </div>
+
+            <div class="env-front">
+              <div class="pocket pocket-left"></div>
+              <div class="pocket pocket-right"></div>
+              <div class="pocket pocket-bottom"></div>
+              <span class="env-to" id="toLine">Para: <strong id="toName"></strong></span>
+            </div>
+
+            <div class="env-flap">
+              <div class="flap-face flap-out"></div>
+              <div class="flap-face flap-in"></div>
+            </div>
+
+            <button class="seal" id="seal" aria-label="Abrir a carta">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.5c1 1.2 1 2.3 0 3.3-1-1-1-2.1 0-3.3z" fill="currentColor" stroke="none"/>
+                  <path d="M12 7v3"/>
+                  <rect x="4" y="10" width="16" height="10" rx="2"/>
+                  <path d="M4 14.5c1.4 1.2 2.6 1.2 4 0s2.6-1.2 4 0 2.6 1.2 4 0 2.6-1.2 4 0"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="env-shadow"></div>
+    </div>
+
+    <p class="hint" id="hint">Toque no selo para abrir</p>
+  </main>
+
+  <!-- ===== Tela 2: a carta aberta ===== -->
+  <section id="letter" class="letter-view" aria-hidden="true">
+    <button class="back-btn" id="backBtn">← Voltar ao envelope</button>
+    <article class="paper" id="paper">
+      <div class="creases"></div>
+      <header class="paper-head">
+        <p class="kicker" id="kicker"></p>
+        <h1 class="title" id="title"></h1>
+        <p class="name" id="name"></p>
+      </header>
+
+      <div class="photos" id="photos"></div>
+
+      <div class="message" id="message"></div>
+
+      <p class="signature reveal" id="signature"></p>
+    </article>
+
+    <button class="replay" id="replay">↺ Fechar a carta e abrir de novo</button>
+  </section>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <figure>
+      <img id="lightboxImg" alt="">
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <button id="musicBtn" class="music-btn" hidden aria-label="Ligar ou desligar a música">♪</button>
+  <audio id="music" loop></audio>
+
+  <div class="previa-tag" id="previaTag" hidden>Prévia — o que você vê aqui ainda não foi salvo</div>
+
+  <script src="dados.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
