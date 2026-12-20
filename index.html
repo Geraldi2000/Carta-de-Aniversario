@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Feliz Aniversário 🎂</title>
+  <meta name="description" content="Tem uma surpresa de aniversário pra você. Toque para abrir a carta.">
+  <meta name="theme-color" content="#17122d">
+
+  <!-- Prévia do link (Direct do Instagram, WhatsApp, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tem uma surpresa de aniversário pra você 🎂">
+  <meta property="og:description" content="Toque para abrir a sua carta.">
+  <meta property="og:image" content="capa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Envelope com selo dourado e o texto Feliz Aniversário">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -78,7 +90,10 @@
       <p class="signature reveal" id="signature"></p>
     </article>
 
-    <button class="replay" id="replay">↺ Fechar a carta e abrir de novo</button>
+    <div class="end-actions">
+      <button class="share-open" id="shareOpen">📸 Compartilhar no Instagram</button>
+      <button class="replay" id="replay">↺ Fechar a carta e abrir de novo</button>
+    </div>
   </section>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -88,6 +103,33 @@
     </figure>
   </div>
 
+  <div class="share" id="share" aria-hidden="true">
+    <div class="share-box" role="dialog" aria-labelledby="shareTitle">
+      <button class="share-close" id="shareClose" aria-label="Fechar">×</button>
+      <h2 id="shareTitle">Compartilhar no Instagram</h2>
+      <div class="share-preview">
+        <img id="shareImg" alt="Imagem para o Story">
+        <span id="shareLoading">Preparando a imagem…</span>
+      </div>
+      <div class="share-side">
+        <div class="share-pick" id="sharePick">
+          <p>Escolha a foto do Story:</p>
+          <div class="share-pick-list" id="sharePickList"></div>
+        </div>
+        <ol class="share-steps">
+          <li>Toque em <b>Compartilhar imagem</b> e escolha <b>Instagram → Story</b>. No computador, use <b>Baixar imagem</b>.</li>
+          <li>No Story, adicione a figurinha <b>Link</b> e cole o endereço do site (ele já é copiado para você).</li>
+          <li>Quem tocar na figurinha abre a carta. 🎉</li>
+        </ol>
+        <div class="share-actions">
+          <button class="primary" id="shareNative" hidden>Compartilhar imagem</button>
+          <button id="shareDownload">Baixar imagem</button>
+          <button id="shareCopy">Copiar link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <button id="musicBtn" class="music-btn" hidden aria-label="Ligar ou desligar a música">♪</button>
   <audio id="music" loop></audio>
 
@@ -95,5 +137,6 @@
 
   <script src="dados.js"></script>
   <script src="script.js"></script>
+  <script src="compartilhar.js"></script>
 </body>
 </html>
